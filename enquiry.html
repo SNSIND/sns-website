@@ -52,7 +52,6 @@
            The very first enquiry triggers a one-time "Activate form" email from FormSubmit to that inbox: click it once. -->
       <form class="enquiry-form" action="https://formsubmit.co/support@snsindustries.co.in" method="post" enctype="multipart/form-data" novalidate>
         <input type="hidden" name="_subject" value="New enquiry from snsindustries.co.in">
-        <input type="hidden" name="_next" value="https://snsindustries.co.in/thank-you.html">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <div id="form-error" class="form-alert" role="alert" hidden></div>
@@ -111,7 +110,7 @@
                    aria-describedby="attach-help">
             <span class="dz-icon" aria-hidden="true"></span>
             <span class="dz-text"><strong>Choose files</strong> or drag them here</span>
-            <span class="dz-help" id="attach-help">PDF, Excel (.xlsx, .xls) or Word (.docx) only · up to 3 files · max 10 MB in total</span>
+            <span class="dz-help" id="attach-help">PDF, Excel (.xlsx, .xls) or Word (.docx) only · up to 3 files · less than 5 MB in total</span>
           </label>
           <ul class="file-list" id="file-list" aria-live="polite"></ul>
           <!-- Each chosen file is sent in its own field (FormSubmit emails them as attachments) -->
@@ -157,6 +156,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=4" defer></script>
+<script src="js/main.js?v=5" defer></script>
 </body>
 </html>
