@@ -29,6 +29,57 @@
     }
   }
 
+  // ---------- Document request dialog (Credentials page) ----------
+  var dlg = document.getElementById('doc-dialog');
+  if (dlg) {
+    var dform = document.getElementById('doc-form');
+    var docName = document.getElementById('doc-name');
+    var subject = document.getElementById('doc-subject');
+    var mailto = document.getElementById('doc-mailto');
+    function setDoc(name) {
+      docName.value = name || '';
+      subject.value = 'Document request: ' + (name || 'document') + ' (snsindustries.co.in)';
+      mailto.href = 'mailto:support@snsindustries.co.in?subject=' +
+        encodeURIComponent('Document request: ' + (name || '')) +
+        '&body=' + encodeURIComponent('Document: ' + (name || '') + '\nName:\nCompany:\nPhone:\nPurpose:\n');
+    }
+    function openDlg(name) {
+      setDoc(name);
+      dform.querySelectorAll('.field').forEach(function (f) { f.classList.remove('invalid'); var e = f.querySelector('.err'); if (e) e.remove(); });
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      (name ? document.getElementById('dr-name') : docName).focus();
+    }
+    function closeDlg() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+    document.querySelectorAll('.req-doc').forEach(function (b) {
+      b.addEventListener('click', function () { openDlg(b.getAttribute('data-doc')); });
+    });
+    dlg.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeDlg); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) closeDlg(); });   // click outside the box
+    docName.addEventListener('input', function () { setDoc(docName.value); });
+    dform.addEventListener('submit', function (ev) {
+      var first = null;
+      dform.querySelectorAll('[required]').forEach(function (el) {
+        var f = el.closest('.field'); f.classList.remove('invalid');
+        var old = f.querySelector('.err'); if (old) old.remove();
+        var v = el.value.trim(), msg = '';
+        if (!v) msg = 'This field is required.';
+        else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Please enter a valid email address.';
+        else if (el.type === 'tel' && !/^[0-9+\-\s()]{7,20}$/.test(v)) msg = 'Please enter a valid phone number.';
+        if (msg) { f.classList.add('invalid'); var e = document.createElement('div'); e.className = 'err'; e.textContent = msg; f.appendChild(e); if (!first) first = el; }
+      });
+      if (first) { ev.preventDefault(); first.focus(); return; }
+      var btn = dform.querySelector('.btn-submit'); btn.disabled = true; btn.textContent = 'Sending…';
+    });
+  }
+
+  // Thank-you page: wording for a document request
+  if (new URLSearchParams(location.search).get('type') === 'doc') {
+    var h = document.querySelector('.simple-page h1');
+    if (h) h.textContent = 'Thank you, your document request has been sent';
+    var p = document.querySelector('.simple-page #enq-ref + p') || document.querySelector('.simple-page p:not(.enq-ref)');
+    if (p) p.textContent = 'Our team will email the document to you shortly. For anything urgent, call +91-80-41170810.';
+  }
+
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
