@@ -224,6 +224,19 @@
         if (msg) { showError(el, msg); if (!first) first = el; }
       });
       if (first) { ev.preventDefault(); first.focus(); return; }
+      // Put each chosen file into its own field: attachment1, attachment2, attachment3
+      if (fileInput && window.DataTransfer) {
+        ['att1', 'att2', 'att3'].forEach(function (id, i) {
+          var slot = document.getElementById(id);
+          if (!slot) return;
+          var dt = new DataTransfer();
+          if (chosen[i]) dt.items.add(chosen[i]);
+          slot.files = dt.files;
+          slot.disabled = !chosen[i];   // empty slots are not sent
+        });
+      } else if (fileInput) {
+        fileInput.name = 'attachment';   // very old browsers: send the picker itself
+      }
       var btn = form.querySelector('.btn-submit');
       btn.disabled = true;
       btn.textContent = 'Sending…';
