@@ -54,7 +54,7 @@
         <input type="hidden" name="_subject" value="New enquiry from snsindustries.co.in">
         <input type="hidden" name="_next" value="https://snsindustries.co.in/thank-you.html">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="true">
+        <input type="hidden" name="_captcha" value="false">
         <div id="form-error" class="form-alert" role="alert" hidden></div>
 
         <div class="field-row">
@@ -106,7 +106,7 @@
         <div class="field" id="attach-field">
           <span class="label-text" id="attach-label">Attachments <span class="optional">(optional)</span></span>
           <label class="dropzone" for="attachments">
-            <input id="attachments" name="attachment" type="file" multiple
+            <input id="attachments" type="file" multiple
                    accept=".pdf,.xlsx,.xls,.docx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                    aria-describedby="attach-help">
             <span class="dz-icon" aria-hidden="true"></span>
@@ -114,6 +114,12 @@
             <span class="dz-help" id="attach-help">PDF, Excel (.xlsx, .xls) or Word (.docx) only · up to 3 files · max 10 MB in total</span>
           </label>
           <ul class="file-list" id="file-list" aria-live="polite"></ul>
+          <!-- Each chosen file is sent in its own field (FormSubmit emails them as attachments) -->
+          <div class="hp" aria-hidden="true">
+            <input type="file" name="attachment1" id="att1" tabindex="-1">
+            <input type="file" name="attachment2" id="att2" tabindex="-1">
+            <input type="file" name="attachment3" id="att3" tabindex="-1">
+          </div>
         </div>
 
         <!-- Spam trap: hidden from people, bots fill it in. Leave this as it is. -->
@@ -151,6 +157,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=3" defer></script>
+<script src="js/main.js?v=4" defer></script>
 </body>
 </html>
