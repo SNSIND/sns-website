@@ -64,7 +64,7 @@
       toomany: 'Please attach no more than 3 files.',
       toolarge: 'Attachments can be 10 MB in total.',
       upload: 'An attachment could not be uploaded. Please try again.',
-      send: 'Sorry, your enquiry could not be sent. Please email snsindustry@gmail.com or call +91-80-41170810.'
+      send: 'Sorry, your enquiry could not be sent. Please email support@snsindustries.co.in or call +91-80-41170810.'
     };
     var code = new URLSearchParams(location.search).get('error');
     var alertBox = document.getElementById('form-error');
