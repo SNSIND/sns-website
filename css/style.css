@@ -384,3 +384,6 @@ p { margin: 0 0 1em; }
 .dlg-actions { display: flex; gap: 12px; flex-wrap: wrap; margin: 6px 0 12px; }
 .dlg-actions .btn { min-height: 46px; font: inherit; font-weight: 600; cursor: pointer; }
 .dlg-actions .btn-ghost-dark { background: #fff; }
+.section-intro { text-align: center; color: var(--muted); max-width: 62ch; margin: -0.4em auto 0; }
+.cred-more { text-align: center; margin: 28px 0 0; color: var(--muted); }
+#credentials .cred-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); justify-content: center; }
