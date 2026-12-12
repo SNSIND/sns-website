@@ -1,0 +1,186 @@
+// SNS Industries: small helpers (mobile menu, footer year, hide missing photos)
+(function () {
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('site-nav');
+
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    // Close the menu after tapping a link (mobile)
+    nav.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A' && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+      }
+    });
+  }
+
+  // Thank-you page: show the enquiry reference number
+  var refBox = document.getElementById('enq-ref');
+  if (refBox) {
+    var ref = new URLSearchParams(location.search).get('ref');
+    if (ref && /^ENQ-[0-9]{8}-[0-9]{6}-[A-F0-9]{4}$/.test(ref)) {
+      refBox.querySelector('strong').textContent = ref;
+      refBox.hidden = false;
+    }
+  }
+
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Customer logo / certificate image not uploaded yet: show a placeholder instead of a broken image
+  function placeholder(img, showName) {
+    var box = img.parentNode;
+    box.classList.add('placeholder');
+    if (showName) box.textContent = img.alt; else img.remove();
+  }
+  document.querySelectorAll('.customers img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) placeholder(img, true);
+    else img.addEventListener('error', function () { placeholder(img, true); });
+  });
+  document.querySelectorAll('.cred-thumb img').forEach(function (img) {
+    if (img.complete && img.naturalWidth === 0) placeholder(img, false);
+    else img.addEventListener('error', function () { placeholder(img, false); });
+  });
+
+  // ---------- Enquiry form ----------
+  var form = document.querySelector('.enquiry-form');
+  if (form) {
+    var ts = document.getElementById('ts');
+    if (ts) ts.value = Date.now();   // used by enquiry.php to catch instant bot submissions
+
+    // Error sent back from enquiry.php
+    var messages = {
+      missing: 'Please fill in all the required fields.',
+      email: 'Please enter a valid email address.',
+      phone: 'Please enter a valid phone number.',
+      links: 'Please remove the web links from your message.',
+      limit: 'You have sent several enquiries already. Please call us on +91-80-41170810.',
+      filetype: 'Attachments must be PDF, Excel (.xlsx, .xls) or Word (.docx) files.',
+      toomany: 'Please attach no more than 3 files.',
+      toolarge: 'Attachments can be 10 MB in total.',
+      upload: 'An attachment could not be uploaded. Please try again.',
+      send: 'Sorry, your enquiry could not be sent. Please email snsindustry@gmail.com or call +91-80-41170810.'
+    };
+    var code = new URLSearchParams(location.search).get('error');
+    var alertBox = document.getElementById('form-error');
+    if (code && messages[code] && alertBox) {
+      alertBox.textContent = messages[code];
+      alertBox.hidden = false;
+    }
+
+    function showError(input, text) {
+      var f = input.closest('.field');
+      f.classList.add('invalid');
+      var e = f.querySelector('.err');
+      if (!e) { e = document.createElement('div'); e.className = 'err'; f.appendChild(e); }
+      e.textContent = text;
+    }
+    function clearError(input) {
+      var f = input.closest('.field');
+      f.classList.remove('invalid');
+      var e = f.querySelector('.err');
+      if (e) e.remove();
+    }
+
+    form.querySelectorAll('input:not([type=file]), textarea').forEach(function (el) {
+      el.addEventListener('input', function () { clearError(el); });
+    });
+
+    // ---------- Attachments ----------
+    var MAX_FILES = 3, MAX_SIZE = 10 * 1024 * 1024, MAX_TOTAL = 10 * 1024 * 1024, OK_EXT = ['pdf', 'xlsx', 'xls', 'docx'];
+    var fileInput = document.getElementById('attachments');
+    var fileList = document.getElementById('file-list');
+    var dropzone = form.querySelector('.dropzone');
+    var attachField = document.getElementById('attach-field');
+    var chosen = [];   // files the visitor has picked (kept so they can add or remove one at a time)
+
+    function fmtSize(b) { return b < 1024 * 1024 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1) + ' MB'; }
+    function extOf(n) { var i = n.lastIndexOf('.'); return i < 0 ? '' : n.slice(i + 1).toLowerCase(); }
+    function attachError(text) {
+      clearAttachError();
+      var e = document.createElement('div'); e.className = 'err'; e.textContent = text;
+      attachField.appendChild(e); attachField.classList.add('invalid');
+    }
+    function clearAttachError() {
+      attachField.classList.remove('invalid');
+      var e = attachField.querySelector('.err'); if (e) e.remove();
+    }
+    function syncInput() {
+      // put the kept files back into the real <input> so they are sent with the form
+      if (window.DataTransfer) {
+        var dt = new DataTransfer();
+        chosen.forEach(function (f) { dt.items.add(f); });
+        fileInput.files = dt.files;
+      }
+    }
+    function render() {
+      fileList.innerHTML = '';
+      chosen.forEach(function (f, i) {
+        var li = document.createElement('li');
+        var tag = document.createElement('span'); tag.className = 'ft ft-' + extOf(f.name); tag.textContent = extOf(f.name).toUpperCase();
+        var nm = document.createElement('span'); nm.className = 'fn'; nm.textContent = f.name;
+        var sz = document.createElement('span'); sz.className = 'fs'; sz.textContent = fmtSize(f.size);
+        var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'fr';
+        rm.setAttribute('aria-label', 'Remove ' + f.name); rm.textContent = '×';
+        rm.addEventListener('click', function () { chosen.splice(i, 1); syncInput(); render(); clearAttachError(); });
+        li.appendChild(tag); li.appendChild(nm); li.appendChild(sz); li.appendChild(rm);
+        fileList.appendChild(li);
+      });
+    }
+    function addFiles(list) {
+      clearAttachError();
+      var problems = [];
+      Array.prototype.forEach.call(list, function (f) {
+        if (OK_EXT.indexOf(extOf(f.name)) < 0) { problems.push(f.name + ': only PDF, Excel or Word (.docx) files are allowed.'); return; }
+        var total = chosen.reduce(function (s, c) { return s + c.size; }, 0);
+        if (total + f.size > MAX_TOTAL) { problems.push(f.name + ': attachments can be 10 MB in total.'); return; }
+        if (chosen.length >= MAX_FILES) { problems.push('Only 3 files can be attached.'); return; }
+        if (chosen.some(function (c) { return c.name === f.name && c.size === f.size; })) return;
+        chosen.push(f);
+      });
+      syncInput(); render();
+      if (problems.length) attachError(problems.filter(function (p, i, a) { return a.indexOf(p) === i; }).join(' '));
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener('change', function () {
+        if (window.DataTransfer) addFiles(fileInput.files);
+        else { chosen = Array.prototype.slice.call(fileInput.files); render(); }   // very old browsers
+      });
+      ['dragenter', 'dragover'].forEach(function (t) {
+        dropzone.addEventListener(t, function (e) { e.preventDefault(); dropzone.classList.add('over'); });
+      });
+      ['dragleave', 'drop'].forEach(function (t) {
+        dropzone.addEventListener(t, function (e) { e.preventDefault(); dropzone.classList.remove('over'); });
+      });
+      dropzone.addEventListener('drop', function (e) { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+    }
+
+    form.addEventListener('submit', function (ev) {
+      var first = null;
+      form.querySelectorAll('[required]').forEach(function (el) {
+        clearError(el);
+        var v = el.value.trim();
+        var msg = '';
+        if (!v) msg = 'This field is required.';
+        else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Please enter a valid email address.';
+        else if (el.type === 'tel' && !/^[0-9+\-\s()]{7,20}$/.test(v)) msg = 'Please enter a valid phone number.';
+        if (msg) { showError(el, msg); if (!first) first = el; }
+      });
+      if (first) { ev.preventDefault(); first.focus(); return; }
+      var btn = form.querySelector('.btn-submit');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+    });
+  }
+
+  // If a photo file hasn't been uploaded yet, hide the broken image and keep the grey placeholder
+  document.querySelectorAll('.photo img').forEach(function (img) {
+    img.addEventListener('error', function () { img.style.visibility = 'hidden'; });
+  });
+})();

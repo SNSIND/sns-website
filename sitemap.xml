@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://snsindustries.co.in/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://snsindustries.co.in/credentials.html</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://snsindustries.co.in/enquiry.html</loc>
+    <changefreq>yearly</changefreq>
+  </url>
+  <!-- Add a <url> entry here for every new page, e.g. https://snsindustries.co.in/products.html -->
+</urlset>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send an Enquiry | SNS Industries</title>
+  <meta name="description" content="Send an enquiry or request a quotation from SNS Industries, Peenya, Bangalore: relays, coils, windings and electrical sub-assemblies.">
+  <meta name="theme-color" content="#2f3a44">
+  <link rel="canonical" href="https://snsindustries.co.in/enquiry.html">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="index.html" class="brand" aria-label="SNS Industries home">
+      <img src="images/sns-logo.png" alt="SNS Industries" width="576" height="108">
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html#visionAndMission">Vision and Mission</a>
+      <a href="index.html#plantAndInfra">Machinery and Infrastructure</a>
+      <a href="index.html#customers">Our Customers</a>
+      <a href="index.html#aboutUs">About Us</a>
+      <a href="credentials.html">Credentials</a>
+      <a href="index.html#contactUs">Contact Us</a>
+      <a href="enquiry.html" class="nav-cta" aria-current="page">Enquiry</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Enquiry</p>
+      <h1>Tell us what you need</h1>
+      <p>Send us your requirement or a request for quotation. We'll reply by email or phone.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container enquiry-layout">
+
+      <!-- The form is sent by FormSubmit (free) to snsindustry@gmail.com, with attachments.
+           To change the receiving address, change the email at the end of the action URL below.
+           The very first enquiry triggers a one-time "Activate form" email from FormSubmit to that inbox: click it once. -->
+      <form class="enquiry-form" action="https://formsubmit.co/snsindustry@gmail.com" method="post" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_subject" value="New enquiry from snsindustries.co.in">
+        <input type="hidden" name="_next" value="https://snsindustries.co.in/thank-you.html">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="true">
+        <div id="form-error" class="form-alert" role="alert" hidden></div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Your name <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" type="text" autocomplete="organization" maxlength="150">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="150">
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" pattern="[0-9+\-\s()]{7,20}">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="type">Enquiry type</label>
+            <select id="type" name="type">
+              <option>Product enquiry</option>
+              <option>Request for quotation</option>
+              <option>Job work / sub-assembly</option>
+              <option>Vendor / supplier registration</option>
+              <option>Careers</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="product">Product / part</label>
+            <input id="product" name="product" type="text" maxlength="200" placeholder="e.g. relay coil, winding, sub-assembly">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Your requirement <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="6" required maxlength="3000"></textarea>
+        </div>
+
+        <!-- Attachments: Excel, Word (.docx) or PDF only. Limits are set at the top of enquiry.php. -->
+        <div class="field" id="attach-field">
+          <span class="label-text" id="attach-label">Attachments <span class="optional">(optional)</span></span>
+          <label class="dropzone" for="attachments">
+            <input id="attachments" name="attachment" type="file" multiple
+                   accept=".pdf,.xlsx,.xls,.docx,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                   aria-describedby="attach-help">
+            <span class="dz-icon" aria-hidden="true"></span>
+            <span class="dz-text"><strong>Choose files</strong> or drag them here</span>
+            <span class="dz-help" id="attach-help">PDF, Excel (.xlsx, .xls) or Word (.docx) only · up to 3 files · max 10 MB in total</span>
+          </label>
+          <ul class="file-list" id="file-list" aria-live="polite"></ul>
+        </div>
+
+        <!-- Spam trap: hidden from people, bots fill it in. Leave this as it is. -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this empty</label>
+          <input id="website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <p class="form-note"><span class="req">*</span> Required. We use your details only to reply to this enquiry.</p>
+        <button type="submit" class="btn btn-primary btn-submit">Send enquiry</button>
+      </form>
+
+      <aside class="enquiry-side">
+        <h2>Prefer to talk?</h2>
+        <dl class="contact-list">
+          <dt>Telephone</dt>
+          <dd><a href="tel:+918041170810">+91-80-41170810</a></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:snsindustry@gmail.com">snsindustry@gmail.com</a></dd>
+          <dt>Address</dt>
+          <dd>Next to #26c, 10th Main, Peenya 3rd Stage,<br>Peenya Industrial Area, Bangalore 560058,<br>Karnataka, India</dd>
+        </dl>
+        <a class="btn btn-ghost-dark" href="https://goo.gl/maps/dFz4im8W7xNP5GLX7" target="_blank" rel="noopener">Open in Google Maps</a>
+      </aside>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>All Rights Reserved - <b>SNS Industries</b></span>
+    <span>Powered by <b>F8 Products LLP</b></span>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
