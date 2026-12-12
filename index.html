@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://snsindustries.co.in/">
   <meta property="og:image" content="https://snsindustries.co.in/images/sns-photo-hero-bg.webp">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,7 +50,7 @@
       <a href="#plantAndInfra">Machinery and Infrastructure</a>
       <a href="#customers">Our Customers</a>
       <a href="#aboutUs">About Us</a>
-      <a href="credentials.html">Credentials</a>
+      <a href="#credentials">Credentials</a>
       <a href="#contactUs">Contact Us</a>
       <a href="enquiry.html" class="nav-cta">Enquiry</a>
     </nav>
@@ -163,8 +163,56 @@
     </div>
   </section>
 
+  <!-- ============ CREDENTIALS ============
+       Documents are shared on request: each "Request document" button opens a form,
+       and the visitor's details are emailed to support@snsindustries.co.in (via FormSubmit).
+       To add another: copy one <article class="cred"> block and change the title, details and data-doc name. -->
+  <section id="credentials" class="section">
+    <div class="container">
+      <h2 class="main-header center">Credentials</h2>
+      <p class="section-intro">Our credentials, registrations and approvals. Request a copy of any document and our team will email it to you.</p>
+      <div class="cred-grid">
+
+        <article class="cred">
+          <div class="cred-thumb"><span class="doc-icon" aria-hidden="true"></span></div>
+          <div class="cred-body">
+            <span class="tag">Quality</span>
+            <h3>Quality management certificate</h3>
+            <p class="cred-meta">Issued by: to be added</p>
+            <p class="cred-meta">Valid until: to be added</p>
+            <button type="button" class="btn btn-primary req-doc" data-doc="Quality management certificate">Request document</button>
+          </div>
+        </article>
+
+        <article class="cred">
+          <div class="cred-thumb"><span class="doc-icon" aria-hidden="true"></span></div>
+          <div class="cred-body">
+            <span class="tag">Registration</span>
+            <h3>Business registration</h3>
+            <p class="cred-meta">Issued by: to be added</p>
+            <p class="cred-meta">Registration no.: to be added</p>
+            <button type="button" class="btn btn-primary req-doc" data-doc="Business registration">Request document</button>
+          </div>
+        </article>
+
+        <article class="cred">
+          <div class="cred-thumb"><span class="doc-icon" aria-hidden="true"></span></div>
+          <div class="cred-body">
+            <span class="tag">Approval</span>
+            <h3>Customer approval / vendor registration</h3>
+            <p class="cred-meta">Approved by: to be added</p>
+            <p class="cred-meta">Since: to be added</p>
+            <button type="button" class="btn btn-primary req-doc" data-doc="Customer approval / vendor registration">Request document</button>
+          </div>
+        </article>
+
+      </div>
+      <p class="cred-more">Need a document that isn't listed? <button type="button" class="link-btn req-doc" data-doc="">Request a document</button></p>
+    </div>
+  </section>
+
   <!-- ============ CONTACT US ============ -->
-  <section id="contactUs" class="section">
+  <section id="contactUs" class="section section-alt">
     <div class="container two-col">
       <div class="panel">
         <h2 class="main-header">Contact Us</h2>
@@ -192,6 +240,61 @@
 
 </main>
 
+<!-- ============ DOCUMENT REQUEST FORM (opens from any "Request" button) ============
+     Sent by FormSubmit to support@snsindustries.co.in with the visitor's details. -->
+<dialog id="doc-dialog" class="doc-dialog" aria-labelledby="doc-dialog-title">
+  <form id="doc-form" class="doc-form" action="https://formsubmit.co/support@snsindustries.co.in" method="post" novalidate>
+    <button type="button" class="dlg-close" data-close aria-label="Close">×</button>
+    <h2 id="doc-dialog-title">Request a document</h2>
+    <p class="dlg-sub">Share your details and our team will email the document to you.</p>
+
+    <input type="hidden" name="_subject" id="doc-subject" value="Document request from snsindustries.co.in">
+    <input type="hidden" name="_next" value="https://snsindustries.co.in/thank-you.html?type=doc">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="true">
+    <input type="hidden" name="Request type" value="Document request">
+
+    <div class="field">
+      <label for="doc-name">Document requested <span class="req" aria-hidden="true">*</span></label>
+      <input id="doc-name" name="Document" type="text" required maxlength="150" placeholder="e.g. Company profile">
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="dr-name">Your name <span class="req" aria-hidden="true">*</span></label>
+        <input id="dr-name" name="Name" type="text" autocomplete="name" required maxlength="100">
+      </div>
+      <div class="field">
+        <label for="dr-company">Company <span class="req" aria-hidden="true">*</span></label>
+        <input id="dr-company" name="Company" type="text" autocomplete="organization" required maxlength="150">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="dr-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="dr-email" name="email" type="email" autocomplete="email" required maxlength="150">
+      </div>
+      <div class="field">
+        <label for="dr-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+        <input id="dr-phone" name="Phone" type="tel" autocomplete="tel" required maxlength="20">
+      </div>
+    </div>
+    <div class="field">
+      <label for="dr-purpose">Purpose / message</label>
+      <textarea id="dr-purpose" name="Message" rows="3" maxlength="1000" placeholder="e.g. vendor registration, tender submission"></textarea>
+    </div>
+    <div class="hp" aria-hidden="true">
+      <label for="dr-hp">Leave this empty</label>
+      <input id="dr-hp" name="_honey" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="dlg-actions">
+      <button type="submit" class="btn btn-primary btn-submit">Send request</button>
+      <button type="button" class="btn btn-ghost-dark" data-close>Cancel</button>
+    </div>
+    <p class="form-note">Prefer email? Write to <a id="doc-mailto" href="mailto:support@snsindustries.co.in">support@snsindustries.co.in</a> with your name, company, phone and the document you need.</p>
+  </form>
+</dialog>
+
 <footer class="site-footer">
   <div class="container footer-inner">
     <span>All Rights Reserved - <b>SNS Industries</b></span>
@@ -199,6 +302,6 @@
   </div>
 </footer>
 
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=3" defer></script>
 </body>
 </html>
