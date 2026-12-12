@@ -113,7 +113,7 @@
       limit: 'You have sent several enquiries already. Please call us on +91-80-41170810.',
       filetype: 'Attachments must be PDF, Excel (.xlsx, .xls) or Word (.docx) files.',
       toomany: 'Please attach no more than 3 files.',
-      toolarge: 'Attachments can be 10 MB in total.',
+      toolarge: 'Attachments must be less than 5 MB in total.',
       upload: 'An attachment could not be uploaded. Please try again.',
       send: 'Sorry, your enquiry could not be sent. Please email support@snsindustries.co.in or call +91-80-41170810.'
     };
@@ -143,7 +143,7 @@
     });
 
     // ---------- Attachments ----------
-    var MAX_FILES = 3, MAX_SIZE = 10 * 1024 * 1024, MAX_TOTAL = 10 * 1024 * 1024, OK_EXT = ['pdf', 'xlsx', 'xls', 'docx'];
+    var MAX_FILES = 3, MAX_SIZE = 5 * 1024 * 1024, MAX_TOTAL = 5 * 1024 * 1024, OK_EXT = ['pdf', 'xlsx', 'xls', 'docx'];
     var fileInput = document.getElementById('attachments');
     var fileList = document.getElementById('file-list');
     var dropzone = form.querySelector('.dropzone');
@@ -189,7 +189,7 @@
       Array.prototype.forEach.call(list, function (f) {
         if (OK_EXT.indexOf(extOf(f.name)) < 0) { problems.push(f.name + ': only PDF, Excel or Word (.docx) files are allowed.'); return; }
         var total = chosen.reduce(function (s, c) { return s + c.size; }, 0);
-        if (total + f.size > MAX_TOTAL) { problems.push(f.name + ': attachments can be 10 MB in total.'); return; }
+        if (total + f.size >= MAX_TOTAL) { problems.push(f.name + ': attachments must be less than 5 MB in total.'); return; }
         if (chosen.length >= MAX_FILES) { problems.push('Only 3 files can be attached.'); return; }
         if (chosen.some(function (c) { return c.name === f.name && c.size === f.size; })) return;
         chosen.push(f);
