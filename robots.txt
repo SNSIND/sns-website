@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /policies/
 Allow: /
 
 Sitemap: https://snsindustries.co.in/sitemap.xml
