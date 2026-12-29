@@ -72,6 +72,12 @@
     });
   }
 
+  // ---------- Credentials: closed on load, opens from its heading or the menu link ----------
+  var fold = document.getElementById('credentials-fold');
+  if (fold) document.querySelectorAll('a[href="#credentials"]').forEach(function (a) {
+    a.addEventListener('click', function () { fold.open = true; });
+  });
+
   // ---------- Policy viewer (view only) ----------
   var view = document.getElementById('view-dialog');
   if (view) {
