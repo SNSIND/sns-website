@@ -4,10 +4,12 @@ Hosted free on GitHub Pages at https://snsindustries.co.in.
 Domain DNS is at BigRock; email is Google Workspace (Gmail).
 
 - Edit a page: change the .html file in this repository and commit. The site updates in about a minute.
-- Enquiry form: sent by FormSubmit (formsubmit.co) to snsindustry@gmail.com, attachments included
+- Enquiry form: sent by FormSubmit (formsubmit.co) to support@snsindustries.co.in, attachments included
   (PDF / Excel / Word, up to 3 files, 10 MB total). The first enquiry sends a one-time activation
   email to that inbox: click "Activate Form" once.
-- Credentials page PDFs: put them in docs/ with the names listed in docs/PUT-PDFS-HERE.txt.
+- Sustainability Policies (home page, Credentials section): view only. Each page is an image in policies/.
+  Do not upload the PDFs here. "Request copy" opens a form that emails
+  the visitor's details to support@snsindustries.co.in.
 - CNAME file: keeps the custom domain. Don't delete it.
 
 DNS records at BigRock for the website:

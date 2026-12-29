@@ -387,3 +387,25 @@ p { margin: 0 0 1em; }
 .section-intro { text-align: center; color: var(--muted); max-width: 62ch; margin: -0.4em auto 0; }
 .cred-more { text-align: center; margin: 28px 0 0; color: var(--muted); }
 #credentials .cred-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 320px)); justify-content: center; }
+.prose .ticks { margin-bottom: 1.4em; }
+/* ---------- Sustainability policies (3 x 3, view only) ---------- */
+.sub-header { text-align: center; font-size: 1.35rem; margin: 0 0 1em; }
+.policy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 22px; }
+.policy { align-items: center; text-align: center; padding: 26px 18px 22px; }
+.policy h4 { margin: 18px 0; font-size: 1.05rem; line-height: 1.3; color: var(--ink); }
+.policy-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: auto; }
+.policy-actions .btn { font: inherit; font-weight: 600; font-size: .9rem; padding: .5em 1.2em; cursor: pointer; }
+.policy-actions .btn-ghost-dark { background: #fff; }
+.policy-actions .btn-ghost-dark:hover { background: var(--slate); }
+@media (max-width: 700px) { .policy-grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 16px; } }
+
+.view-dialog { border: 0; border-radius: 14px; padding: 0; width: min(920px, calc(100% - 24px)); max-width: none; height: calc(100vh - 32px); max-height: none; overflow: hidden; box-shadow: 0 20px 60px rgba(20,30,40,.3); }
+.view-dialog[open] { display: flex; flex-direction: column; }
+.view-dialog::backdrop { background: rgba(20,28,36,.55); }
+.view-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.view-bar h2 { flex: 1; min-width: 0; margin: 0; font-size: 1.1rem; letter-spacing: 0; }
+.view-bar .btn { font: inherit; font-weight: 600; font-size: .9rem; padding: .5em 1.2em; cursor: pointer; white-space: nowrap; }
+.view-bar .dlg-close { position: static; flex: none; }
+.view-pages { flex: 1; overflow: auto; background: #dfe4e8; padding: 16px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.view-pages canvas { display: block; width: 100%; height: auto; margin: 0 auto 16px; background: #fff; box-shadow: var(--shadow); }
+@media print { .view-dialog { display: none !important; } }

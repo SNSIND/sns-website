@@ -72,6 +72,50 @@
     });
   }
 
+  // ---------- Policy viewer (view only) ----------
+  var view = document.getElementById('view-dialog');
+  if (view) {
+    var pagesBox = document.getElementById('view-pages');
+    var viewTitle = document.getElementById('view-title');
+    function closeView() { if (view.close) view.close(); else view.removeAttribute('open'); }
+    function addPage(name, src, n, total) {
+      var c = document.createElement('canvas');
+      c.width = 1275; c.height = 1650;   // Letter page at 150 dpi
+      c.setAttribute('role', 'img');
+      c.setAttribute('aria-label', name + ', page ' + n + ' of ' + total);
+      pagesBox.appendChild(c);
+      var img = new Image();
+      img.onload = function () {
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+      };
+      img.onerror = function () {
+        var p = document.createElement('p');
+        p.textContent = 'Page ' + n + ' could not be loaded. Please close the document and try again.';
+        c.replaceWith(p);
+      };
+      img.src = src + '-' + n + '.webp';
+    }
+    document.querySelectorAll('.view-doc').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-doc'), total = Number(b.getAttribute('data-pages'));
+        viewTitle.textContent = name;
+        pagesBox.innerHTML = '';
+        for (var n = 1; n <= total; n++) addPage(name, b.getAttribute('data-src'), n, total);
+        if (view.showModal) view.showModal(); else view.setAttribute('open', '');
+        pagesBox.scrollTop = 0;
+        pagesBox.focus();
+      });
+    });
+    document.getElementById('view-close').addEventListener('click', closeView);
+    document.getElementById('view-request').addEventListener('click', function () { closeView(); openDlg(viewTitle.textContent); });
+    view.addEventListener('click', function (e) { if (e.target === view) closeView(); });
+    view.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {   // no save or print while a policy is open
+      if (view.open && (e.ctrlKey || e.metaKey) && /^[sp]$/i.test(e.key)) e.preventDefault();
+    });
+  }
+
   // Thank-you page: wording for a document request
   if (new URLSearchParams(location.search).get('type') === 'doc') {
     var h = document.querySelector('.simple-page h1');
