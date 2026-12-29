@@ -94,7 +94,7 @@
         p.textContent = 'Page ' + n + ' could not be loaded. Please close the document and try again.';
         c.replaceWith(p);
       };
-      img.src = src + '-' + n + '.webp';
+      img.src = src + '-' + n + '.webp?v=2';
     }
     document.querySelectorAll('.view-doc').forEach(function (b) {
       b.addEventListener('click', function () {
